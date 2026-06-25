@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --background: #0A0A0A;
+  --foreground: #FFFFFF;
+  --yellow: #FFD400;
+  --gray: #EAEAEA;
+  --card-bg: rgba(255,255,255,0.03);
+  --card-border: rgba(255,255,255,0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+body {
+  background-color: #0A0A0A;
+  color: #FFFFFF;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+}
+
+.yellow-text {
+  color: #FFD400;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-yellow {
+  background: rgba(255, 212, 0, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 212, 0, 0.2);
+}
+
+.yellow-glow {
+  box-shadow: 0 0 40px rgba(255, 212, 0, 0.15);
+}
+
+.yellow-glow-sm {
+  box-shadow: 0 0 20px rgba(255, 212, 0, 0.1);
+}
+
+.gradient-yellow {
+  background: linear-gradient(135deg, #FFD400 0%, #FFA500 100%);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #FFD400 0%, #FFA500 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-pad {
+  padding: 72px 0;
+}
+
+@media (max-width: 768px) {
+  .section-pad {
+    padding: 48px 0;
+  }
+}
+
+.container-custom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+@media (max-width: 640px) {
+  .container-custom {
+    padding: 0 16px;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+::-webkit-scrollbar-thumb {
+  background: #FFD400;
+  border-radius: 3px;
+}
+
+/* Noise texture overlay */
+.noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Bee dot grid pattern */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(255,212,0,0.12) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Animation utilities */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-yellow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,212,0,0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(255,212,0,0); }
+}
+
+.float-animation {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Nav active state */
+.nav-link {
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #FFD400;
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Testimonial slider */
+.testimonial-card {
+  flex: 0 0 100%;
+}
+
+/* Form inputs */
+.form-input {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: white;
+  border-radius: 8px;
+  padding: 12px 16px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.3s;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+}
+.form-input:focus {
+  border-color: #FFD400;
+  background: rgba(255,212,0,0.05);
+}
+.form-input::placeholder {
+  color: rgba(255,255,255,0.3);
+}
+
+/* Select dropdown */
+.form-select {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: white;
+  border-radius: 8px;
+  padding: 12px 16px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.3s;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  appearance: none;
+  cursor: pointer;
+}
+.form-select:focus {
+  border-color: #FFD400;
+}
+.form-select option {
+  background: #1a1a1a;
+  color: white;
+}
+
+/* Hex accent */
+.hex-badge {
+  clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+  background: #FFD400;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
